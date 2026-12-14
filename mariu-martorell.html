@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariu Martorell project · Nicolás Martelli</title>
+<meta name="description" content="A web app for an image consultant in Buenos Aires: client profiles with colour palette and style, a digital wardrobe with AI tagging, and outfits and shopping lists built by the consultant.">
+<meta property="og:title" content="Mariu Martorell: a styling app that keeps the consultant in charge · Nicolás Martelli">
+<meta property="og:description" content="A web app for an image consultant in Buenos Aires: client profiles with colour palette and style, a digital wardrobe with AI tagging, and outfits and shopping lists built by the consultant.">
+<meta property="og:image" content="https://nicolasmartelli.pages.dev/assets/img/work/mariu/armario.webp">
+<meta property="og:url" content="https://nicolasmartelli.pages.dev/mariu-martorell">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicolás Martelli">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nicolasmartelli.pages.dev/mariu-martorell">
+<meta name="theme-color" content="#f4ede2">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261214a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Mariu Martorell: a styling app that keeps the consultant in charge", "description": "A web app for an image consultant in Buenos Aires: client profiles with colour palette and style, a digital wardrobe with AI tagging, and outfits and shopping lists built by the consultant.", "image": "https://nicolasmartelli.pages.dev/assets/img/work/mariu/armario.webp", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://nicolasmartelli.pages.dev/mariu-martorell", "author": {"@type": "Person", "name": "Nicolás Martelli", "url": "https://nicolasmartelli.pages.dev/about"}}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Nicolás Martelli<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/work" aria-current="page">Work</a>
+      <a href="/blog">Blog</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <div class="wrap narrow project">
+    <p class="eyebrow">Project · Fashion and client app</p>
+    <h1>Mariu Martorell: a styling app that keeps the consultant in charge</h1>
+    <p class="lead">After a styling session, clients forget their palette and their advice within weeks. This app keeps it in their pocket, with their own wardrobe, the outfits their consultant builds for them and the pieces worth buying.</p>
+    <p class="byline">By Nicolás Martelli · 4 min read</p>
+
+    <div class="box">
+      <h2>At a glance</h2>
+      <dl class="facts">
+        <dt>What</dt><dd>A web app for Mariu Martorell, an image consultant in Buenos Aires, and her clients</dd>
+        <dt>My role</dt><dd>Product, design and full-stack build</dd>
+        <dt>Stack</dt><dd>Next.js, Supabase (Auth, Postgres, private Storage), Claude API, in-browser background removal, Vercel. Installable on the phone, no app store.</dd>
+        <dt>Status</dt><dd>Live for a first group of pilot clients. The goal is half of them opening it every week for the four weeks after their profile is published.</dd>
+      </dl>
+    </div>
+
+    <h2>1. The advice ends when the session ends</h2>
+    <p>In a two-and-a-half-hour session, Mariu works out each client's colours, style and body type. Clients leave with what they remember and sometimes a paper colour card. Weeks later, in front of the wardrobe or in a fitting room, most of it is gone, and Mariu has lost the thread to offer the next service. The apps that exist are in English and give automatic diagnoses with no professional behind them.</p>
+
+    <h2>2. The digital wardrobe</h2>
+    <p>Clients, or Mariu during a wardrobe session, photograph their clothes. The background is removed in the browser at no cost, and Claude suggests the category, colours and season, which the client can correct. Everything can be filtered by type and season, and pieces that no longer fit the plan get archived instead of deleted.</p>
+    <figure class="screen wide"><img src="/assets/img/work/mariu/armario.webp" alt="Digital wardrobe with category filters and clothes photographed on a clean background, each tagged with its colours" width="1400" height="927" loading="lazy"><figcaption>The wardrobe: every piece on a clean background, tagged by category, colour and season.</figcaption></figure>
+
+    <h2>3. Looks and the shopping list</h2>
+    <p>This is where the consultant adds the most value. Mariu builds outfits from the client's own clothes for each occasion, and clients can build their own too, so each look shows who made it. When a look needs something the client does not own, Mariu adds it to a shopping list with a photo, the store, a link and a short note on why. The client ticks it off once it is bought.</p>
+    <figure class="screen wide"><img src="/assets/img/work/mariu/looks.webp" alt="Looks built from the client's wardrobe next to a shopping list with a suggested black blazer from Zara" width="1400" height="902" loading="lazy"><figcaption>Looks built from the client's own wardrobe, and the pieces worth buying next to them.</figcaption></figure>
+
+    <h2>4. The profile, confirmed by a professional</h2>
+    <div class="pair phone-side">
+      <figure class="screen"><img src="/assets/img/work/mariu/perfil.webp" alt="Client profile with a personal colour palette, colours to avoid and a note from the consultant" width="440" height="902" loading="lazy"><figcaption>The client's profile: season, palette, colours to avoid and a note from Mariu.</figcaption></figure>
+      <div>
+        <p>Before the session, clients take colour, style and body-type quizzes. The questions and results come from Mariu's own courses. She reviews the answers, confirms or corrects the result and only then publishes the profile: season and palette, main and secondary style, body type, key pieces, what to avoid and notes.</p>
+        <p>That is the main difference from the apps already on the market: the diagnosis is hers, not an algorithm's. AI helps with the tedious parts, like tagging clothes, and never decides on its own.</p>
+      </div>
+    </div>
+
+    <h2>5. How it is built</h2>
+    <ul>
+      <li><b>Invite only:</b> nobody signs up alone. Mariu creates each client and sends an access link by WhatsApp.</li>
+      <li><b>Private by design:</b> photos and body data live in a private storage bucket, served with signed links, and clients give consent on their first login, in line with Argentina's data protection law.</li>
+      <li><b>Cheap to run:</b> background removal runs in the browser instead of a paid service, and the AI only tags clothes, so costs stay low for a small business.</li>
+      <li><b>Mariu's panel:</b> every client with her status (invited, quiz done, profile published, active) and the weekly-use number that says whether it works.</li>
+    </ul>
+
+    <h2>6. See it</h2>
+    <p>The app is private to Mariu and her clients, so it needs a login.</p>
+    <p class="live"><a href="https://mariu-martorell.vercel.app/">See the app →</a></p>
+
+    <div class="box center">
+      <h2>See the rest of my work</h2>
+      <p><a href="/work">All projects →</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Nicolás Martelli · Perth, WA</span>
+    <span><a href="https://www.instagram.com/nicolas.martelli/">Instagram</a><a href="https://www.linkedin.com/in/nicolasmartelli/">LinkedIn</a><a href="https://github.com/Martita91">GitHub</a></span>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
