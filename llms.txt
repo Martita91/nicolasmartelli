@@ -15,6 +15,8 @@ Open to applied AI roles and projects in finance in Perth. Contact: https://www.
 - [Housenancials project](https://nicolasmartelli.pages.dev/housenancials): Project page for a household financial plan app: screenshots, features, how Claude explains the figures while code does the maths, and security.
 - [Thursday F.C. project](https://nicolasmartelli.pages.dev/thursdayfc): Project page for a weekly football group app: attendance, position-balanced teams, results, player stats and Stripe payments.
 - [Mariu Martorell project](https://nicolasmartelli.pages.dev/mariu-martorell): Project page for an image consultant's client app: consultant-confirmed colour and style profiles, a digital wardrobe with AI tagging, and outfits with a shopping list.
+- [Headlites project](https://nicolasmartelli.pages.dev/headlites): Project page for a home hair studio site where clients build a booking text message instead of using an online calendar.
+- [Gonza & Sofi project](https://nicolasmartelli.pages.dev/gonza-y-sofi): Project page for a wedding website: three design directions, the couple chose one, then RSVP, gifts and music were added.
 - [Car Report project](https://nicolasmartelli.pages.dev/car-report): Project page for used-car market reports and a price calculator, with a pricing model tested on unseen listings.
 
 ## Guides
