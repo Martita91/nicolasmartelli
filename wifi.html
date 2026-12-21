@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your internet as fast as you pay for? Ask Claude · Nicolás Martelli</title>
+<meta name="description" content="Let Claude Code check your home Wi-Fi and internet: signal, channel, speed, ping and DNS, compare it with your plan and fix what is slow, in plain English.">
+<meta property="og:title" content="Is your internet as fast as you pay for? Ask Claude">
+<meta property="og:image" content="https://nicolasmartelli.pages.dev/assets/img/blog/wifi-results.webp">
+<meta property="og:description" content="Let Claude Code check your home Wi-Fi and internet: signal, channel, speed, ping and DNS, compare it with your plan and fix what is slow, in plain English.">
+<meta property="og:url" content="https://nicolasmartelli.pages.dev/wifi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicolás Martelli">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nicolasmartelli.pages.dev/wifi">
+<meta name="theme-color" content="#f4ede2">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261221b">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "Is your internet as fast as you pay for? Ask Claude", "description": "Let Claude Code check your home Wi-Fi and internet: signal, channel, speed, ping and DNS, compare it with your plan and fix what is slow, in plain English.", "image": "https://nicolasmartelli.pages.dev/assets/img/blog/wifi-results.webp", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Nicolás Martelli", "url": "https://nicolasmartelli.pages.dev/about"}}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Nicolás Martelli<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/work">Work</a>
+      <a href="/blog" >Blog</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guide · Claude Code</p>
+    <h1>Is your internet as fast as you pay for? Ask Claude</h1>
+    <p class="lead">Speed test apps give you one number. I wanted to know if my Wi-Fi was the problem, my plan or something else, so I asked Claude Code to check the whole chain from my laptop to the internet. It took a few minutes and found a free fix.</p>
+    <p class="byline">By Nicolás Martelli · 5 min read</p>
+
+    <div class="box">
+      <h2>Steps at a glance</h2>
+      <ol>
+        <li><b>Check the Wi-Fi link:</b> band, channel, signal and how crowded it is.</li>
+        <li><b>Check latency:</b> ping to the router and to the internet.</li>
+        <li><b>Test speed several times</b> and throw out the odd results.</li>
+        <li><b>Check DNS,</b> the hidden delay before every website loads.</li>
+        <li><b>Compare with your plan</b> and fix what is slow.</li>
+      </ol>
+    </div>
+
+    <h2>Why not just run a speed test?</h2>
+    <p>A slow connection can come from four different places: weak Wi-Fi, a crowded channel, your provider, or DNS, the "phone book" that turns a web address into a server. A single speed test mixes them all into one number. Claude can measure each one separately with the tools already built into your computer, and tell you which one is the bottleneck.</p>
+
+    <h2>The prompt</h2>
+    <p>Open Claude Code on the computer you use most, connected to your Wi-Fi as usual, and paste this:</p>
+    <div class="prompt"><span class="label">Prompt · check my internet</span><div class="text">Check my home internet and Wi-Fi from this computer. Use built-in tools where possible. Only measure, don't change any settings.
+
+1. Wi-Fi: band (2.4 or 5 GHz), channel and how busy it is, Wi-Fi standard, signal strength and link speed.
+2. Latency: ping the router and a public server (20 packets each), with average and packet loss.
+3. Speed: test download and upload several times against a reliable server, and tell me which results are outliers.
+4. DNS: how long name lookups take with my current DNS, compared with Cloudflare (1.1.1.1) and Google (8.8.8.8).
+5. My plan is [your plan, e.g. 500 Mbps]. Tell me what percentage of it I'm getting and whether that's normal.
+
+Explain everything in plain language, tell me what the bottleneck is, and suggest fixes in order of impact.
+Leave out any private details (network name, IP addresses) when you summarise.</div></div>
+    <p>On Windows, reading Wi-Fi details may need the location permission for desktop apps. Claude will tell you if so. Turn it back off afterwards if you don't need it.</p>
+
+    <h2>What I found</h2>
+    <figure class="screen wide"><img src="/assets/img/blog/wifi-results.webp" alt="Results: 460 Mbps download, about 40 Mbps upload, 8 ms ping with no packet loss, Wi-Fi signal of minus 44 dBm, and DNS lookups down from 73 to 13 ms" width="1200" height="675" loading="lazy"><figcaption>My results. The connection was fine; DNS was the slow part.</figcaption></figure>
+    <table class="data">
+      <thead><tr><th>Check</th><th>Result</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi</td><td>5 GHz, Wi-Fi 6, signal −44 dBm, channel 9–15% busy</td><td>Excellent. Not the problem.</td></tr>
+        <tr><td>Ping</td><td>5 ms to the router, 8 ms to the internet, 0% loss</td><td>Excellent.</td></tr>
+        <tr><td>Download</td><td>About 460 Mbps, repeated three times</td><td>92% of a 500 Mbps plan: normal.</td></tr>
+        <tr><td>Upload</td><td>About 40 Mbps</td><td>Normal for this plan.</td></tr>
+        <tr><td>DNS</td><td>73 ms with the router's default DNS</td><td><b>The slow part.</b> Every new website waited for it.</td></tr>
+      </tbody>
+    </table>
+    <p>Two tests came back far lower than the rest (27 Mbps down, 7 Mbps up). Claude flagged them as one-off outliers instead of averaging them in, which is exactly why one speed test can mislead you.</p>
+
+    <h2>The fix: faster DNS, for free</h2>
+    <p>Switching DNS to Cloudflare (1.1.1.1 and 1.0.0.1) took lookups from 73 ms to 12–14 ms on the laptop. Pages don't download faster, but every new site starts loading sooner, and that's the delay you feel when browsing.</p>
+    <p>You can change it in two places:</p>
+    <ul>
+      <li><b>On one computer:</b> in the Wi-Fi adapter's DNS settings. Ask Claude for the exact steps, or the command to set it and to undo it.</li>
+      <li><b>On the router, for the whole house:</b> look for "Static DNS" or "DNS provider" in the router's settings page. Then every phone, TV and laptop gets it automatically. I did it there, and Claude checked afterwards that devices were receiving the new DNS.</li>
+    </ul>
+    <div class="prompt"><span class="label">Prompt · after the change</span><div class="text">I changed the DNS to Cloudflare on [this computer / the router]. Check that it's being used, measure lookup times again, and compare with before. Also give me the command to undo it on this computer.</div></div>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Test on 5 GHz, close to the router,</b> to measure your plan. Then test from the room you care about to measure your Wi-Fi.</li>
+      <li><b>80–95% of the advertised speed is normal.</b> Providers quote the maximum, and there's always some overhead.</li>
+      <li><b>Repeat tests at different times.</b> Evenings are often slower when everyone streams.</li>
+      <li><b>Don't share the raw output.</b> It can include your network name, IP addresses and device details.</li>
+      <li><b>Write down what changed and how to undo it.</b> Ask Claude to keep a short notes file, like I did.</li>
+    </ul>
+
+    <div class="box center">
+      <h2>More guides</h2>
+      <p><a href="/blog">All guides →</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Nicolás Martelli · Perth, WA</span>
+    <span><a href="https://www.instagram.com/nicolas.martelli/">Instagram</a><a href="https://www.linkedin.com/in/nicolasmartelli/">LinkedIn</a><a href="https://github.com/Martita91">GitHub</a></span>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
