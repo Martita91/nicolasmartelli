@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read your car with Claude and a $30 OBD2 scanner · Nicolás Martelli</title>
+<meta name="description" content="Plug a cheap OBD2 scanner into your car, connect it to your laptop and let Claude read engine fault codes, temperature, battery voltage and more, in plain English.">
+<meta property="og:title" content="How to read your car with Claude and a $30 OBD2 scanner">
+<meta property="og:image" content="https://nicolasmartelli.pages.dev/assets/img/blog/obd-dashboard.webp">
+<meta property="og:description" content="Plug a cheap OBD2 scanner into your car, connect it to your laptop and let Claude read engine fault codes, temperature, battery voltage and more, in plain English.">
+<meta property="og:url" content="https://nicolasmartelli.pages.dev/obd2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicolás Martelli">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nicolasmartelli.pages.dev/obd2">
+<meta name="theme-color" content="#f4ede2">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261221a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to read your car with Claude and a $30 OBD2 scanner", "description": "Plug a cheap OBD2 scanner into your car, connect it to your laptop and let Claude read engine fault codes, temperature, battery voltage and more, in plain English.", "image": "https://nicolasmartelli.pages.dev/assets/img/blog/obd-dashboard.webp", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Nicolás Martelli", "url": "https://nicolasmartelli.pages.dev/about"}}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Nicolás Martelli<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/work">Work</a>
+      <a href="/blog" >Blog</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guide · Claude Code</p>
+    <h1>How to read your car with Claude and a $30 OBD2 scanner</h1>
+    <p class="lead">The check engine light came on, or you just want to know if the car is healthy before a road trip. A cheap scanner plugged under the dashboard plus Claude on your laptop tells you what the engine is saying, in plain English.</p>
+    <p class="byline">By Nicolás Martelli · 7 min read</p>
+
+    <div class="box">
+      <h2>Steps at a glance</h2>
+      <ol>
+        <li><b>Get an OBD2 scanner:</b> any ELM327 adapter, Bluetooth or USB.</li>
+        <li><b>Plug it in:</b> the port is under the dashboard, near the steering wheel.</li>
+        <li><b>Pair it with your laptop</b> so it shows up as a COM port.</li>
+        <li><b>Ask Claude Code to read the car:</b> fault codes, temperature, voltage and more.</li>
+        <li><b>Optional:</b> ask for a live dashboard you can watch with the engine running.</li>
+      </ol>
+    </div>
+
+    <h2>What OBD2 is, in one minute</h2>
+    <p>OBD2 (on-board diagnostics) is a standard port that every modern car has. It has been required on petrol cars in the US since 1996, in Europe since 2001 and in Australia since around 2006. Through it, the engine computer (the ECU) reports what it measures and any faults it has logged. It is the same port your mechanic plugs into.</p>
+    <p>The ECU answers simple requests. Ask for "coolant temperature" and it sends back a number. Ask for "stored codes" and it sends back things like <code>P0301</code>. Translating those requests and answers is the boring part, and that is exactly what Claude is good at.</p>
+
+    <h2>What you can read</h2>
+    <ul>
+      <li><b>Fault codes and the check engine light:</b> stored and pending codes, with what each one means and how urgent it is.</li>
+      <li><b>Engine temperature:</b> is it warming up properly and staying in range (usually 80 to 100 °C)?</li>
+      <li><b>Battery and alternator:</b> voltage with the engine off and running. Around 14 V running means the alternator is charging.</li>
+      <li><b>RPM, speed, engine load and throttle:</b> is the idle steady?</li>
+      <li><b>Fuel trims:</b> how much the ECU is correcting the fuel mix. Values far from zero point to vacuum leaks or sensor problems.</li>
+      <li><b>Readiness monitors:</b> whether the car's self-tests are complete, useful before an inspection or when buying a used car.</li>
+    </ul>
+
+    <h2>1. The scanner</h2>
+    <p>You don't need a professional tool. Almost every cheap scanner, including branded ones like FIXD or Veepeak, has an <b>ELM327</b> chip inside, which speaks a simple text language a laptop can use. Prices start around $20 to $40.</p>
+    <ul>
+      <li><b>Bluetooth "classic" or USB</b> works best with Windows. Bluetooth LE-only models are harder to connect from a laptop.</li>
+      <li>Wi-Fi models also work, and are the usual choice for Mac.</li>
+    </ul>
+
+    <h2>2. Plug in and pair</h2>
+    <p>Find the port under the dashboard on the driver's side (search "OBD port" plus your model if you can't see it). Plug the scanner in and turn the ignition on, or start the engine.</p>
+    <p>On Windows, go to Bluetooth, Add device, and use the PIN on the scanner's label (often 1234 or 0000). It needs to end up as a <b>serial COM port</b>. If it pairs as "Bluetooth LE" it won't work: remove it and add it again.</p>
+    <p>One connection at a time: if the scanner's phone app is connected, the laptop can't be. Close the app first.</p>
+
+    <h2>3. Let Claude read the car</h2>
+    <p>Open Claude Code in an empty folder and paste this:</p>
+    <div class="prompt"><span class="label">Prompt · read my car</span><div class="text">I have an OBD2 scanner (ELM327) paired with this laptop over Bluetooth. The car is a [year, make, model, engine] and the engine is [off with ignition on / running].
+
+Please:
+1. Find the scanner's COM port and connect to it. Use Python with pyserial.
+2. Read the stored and pending fault codes and tell me if the check engine light is on.
+3. Read engine temperature, RPM, battery voltage, engine load, throttle and short and long term fuel trims.
+4. Read the readiness monitors.
+5. Explain each result in plain language: what is normal for this car, what looks fine and what I should watch.
+Only read data. Don't clear codes or send anything that changes the car's settings.</div></div>
+    <p>Claude writes a small script, runs it and reports back. When I did this with my 2014 Toyota HiAce, this is what came back at idle:</p>
+    <table class="data">
+      <thead><tr><th>Reading</th><th>Result</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Fault codes</td><td>0, check engine off</td><td>No stored or pending faults</td></tr>
+        <tr><td>RPM</td><td>~650</td><td>Normal, steady idle</td></tr>
+        <tr><td>Engine temperature</td><td>86–90 °C</td><td>Fully warm, in range</td></tr>
+        <tr><td>Voltage</td><td>14.1 V running, 11.8 V before</td><td>Alternator charging well. The low reading was the ignition left on for a while.</td></tr>
+        <tr><td>Fuel trims</td><td>−0.8 to +2 %</td><td>The ECU barely corrects the mix: no leaks</td></tr>
+      </tbody>
+    </table>
+    <p>The summary: engine and charging in good shape, keep an eye on the battery if it ever starts slowly. That is the conversation you'd have with a mechanic, for the price of the scanner.</p>
+
+    <h2>4. Optional: a live dashboard</h2>
+    <p>Reading once is useful. Watching the numbers while the engine runs is even better, for example to see the temperature climb or the voltage jump when the alternator kicks in.</p>
+    <div class="prompt"><span class="label">Prompt · live dashboard</span><div class="text">Turn this into a live dashboard I can open in the browser at localhost.
+Read the scanner 2 to 3 times per second: RPM, speed, voltage, engine and intake temperature, load, throttle, fuel trims, airflow and fault codes.
+Show each value as a card with the normal range for this car underneath, and charts of the last 3 minutes.
+Save each session to a CSV so I can compare later. Keep it read-only.</div></div>
+    <figure class="screen wide"><img src="/assets/img/blog/obd-dashboard.webp" alt="Live dashboard of a 2014 Toyota HiAce at idle: 659 rpm, 14.1 V, 88 °C engine temperature and zero fault codes" width="1130" height="307" loading="lazy"><figcaption>The live dashboard Claude built for my HiAce, at idle: every value with its normal range below.</figcaption></figure>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Don't clear codes to make a light go away.</b> The code is the clue. Read it, understand it and fix the cause.</li>
+      <li><b>A generic scanner reads the engine.</b> Airbag, ABS and transmission modules often use maker-specific codes that a $30 adapter can't see.</li>
+      <li><b>Never watch the laptop while driving.</b> Record the session and look at it parked, or have a passenger watch.</li>
+      <li><b>If the scanner drops out when you start the engine,</b> the voltage dipped and it restarted. Unplug it and plug it back in with the engine running.</li>
+      <li><b>It's information, not a diagnosis.</b> For anything that affects safety, take the readings to your mechanic. It makes that conversation a lot shorter.</li>
+    </ul>
+
+    <div class="box center">
+      <h2>More guides</h2>
+      <p><a href="/blog">All guides →</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Nicolás Martelli · Perth, WA</span>
+    <span><a href="https://www.instagram.com/nicolas.martelli/">Instagram</a><a href="https://www.linkedin.com/in/nicolasmartelli/">LinkedIn</a><a href="https://github.com/Martita91">GitHub</a></span>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

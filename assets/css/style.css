@@ -272,3 +272,9 @@ th { font-weight: 600; }
   section { padding: 56px 0; }
   .site-footer a { margin: 0 18px 0 0; }
 }
+
+/* data tables in articles */
+.data { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: .95rem; }
+.data th, .data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--sand); vertical-align: top; }
+.data th { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+@media (max-width: 600px) { .data { font-size: .88rem; } .data th, .data td { padding: 8px 6px; } }
