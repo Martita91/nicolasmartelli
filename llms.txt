@@ -35,6 +35,7 @@ Open to applied AI roles and projects in finance in Perth. Contact: https://www.
 - Mariu Martorell: client app for an image consultant, with colour and style profiles, a digital wardrobe and outfits (Next.js, Supabase, Claude API).
 - Pilot Fatigue: fatigue-risk scoring and supervisor dashboard for marine pilots.
 - Headlites: website with an SMS booking builder for a home hair and beauty studio in Perth.
+- Full Manager: platform to run football leagues with automatic fixtures, ladder, finals, discipline and a player app (React, TanStack Start, Supabase, Vercel).
 - Gonza & Sofi: wedding website in Spanish with an RSVP form that fills a Google Sheet, and gifts through Mercado Pago and Revolut (HTML, CSS, JavaScript, Apps Script, Cloudflare Pages).
 - Teleprompter: private in-browser teleprompter for recording reels.
 - ArquiApp: voice notes from building sites turned into structured reports for an architecture studio.
