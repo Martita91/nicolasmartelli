@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to speed up and clean up your Google TV with Claude · Nicolás Martelli</title>
+<meta name="description" content="Let Claude Code connect to your Google TV over Wi-Fi, find out why it is slow, switch off ads and bloat safely with a restore script, and give it a clean home screen.">
+<meta property="og:title" content="How to speed up and clean up your Google TV with Claude">
+<meta property="og:image" content="https://nicolasmartelli.pages.dev/assets/img/blog/googletv-home.webp">
+<meta property="og:description" content="Let Claude Code connect to your Google TV over Wi-Fi, find out why it is slow, switch off ads and bloat safely with a restore script, and give it a clean home screen.">
+<meta property="og:url" content="https://nicolasmartelli.pages.dev/google-tv">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicolás Martelli">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nicolasmartelli.pages.dev/google-tv">
+<meta name="theme-color" content="#f4ede2">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261221b">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to speed up and clean up your Google TV with Claude", "description": "Let Claude Code connect to your Google TV over Wi-Fi, find out why it is slow, switch off ads and bloat safely with a restore script, and give it a clean home screen.", "image": "https://nicolasmartelli.pages.dev/assets/img/blog/googletv-home.webp", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Nicolás Martelli", "url": "https://nicolasmartelli.pages.dev/about"}}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Nicolás Martelli<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/work">Work</a>
+      <a href="/blog" >Blog</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guide · Claude Code</p>
+    <h1>How to speed up and clean up your Google TV with Claude</h1>
+    <p class="lead">My Chromecast with Google TV had become slow and full of "Sponsored" rows. I asked Claude Code to connect to it over Wi-Fi, work out why, and clean it up without breaking anything. This is how, with the prompts to copy.</p>
+    <p class="byline">By Nicolás Martelli · 7 min read</p>
+
+    <div class="box">
+      <h2>Steps at a glance</h2>
+      <ol>
+        <li><b>Turn on wireless debugging</b> on the TV.</li>
+        <li><b>Ask Claude Code to find and pair with the TV</b> from your computer.</li>
+        <li><b>Diagnose first:</b> a read-only check of memory, uptime and apps, with a backup.</li>
+        <li><b>Debloat safely:</b> switch off ads, telemetry and unused apps, with a restore script.</li>
+        <li><b>Optional:</b> a cleaner home screen with "Apps only" mode or a free launcher.</li>
+      </ol>
+    </div>
+
+    <h2>How it works</h2>
+    <p>Google TV is Android. Android has a developer tool called ADB that lets a computer on the same Wi-Fi read the TV's state and change settings. It's powerful, and its commands are cryptic. That's where Claude comes in: it runs ADB for you, explains every result in plain language and asks before changing anything.</p>
+    <p>This works on any Google TV or Android TV: Chromecast, TCL, Sony, Hisense and others. Nothing gets uninstalled. Apps are switched off in a way that can be undone.</p>
+
+    <h2>1. Turn on wireless debugging on the TV</h2>
+    <ol>
+      <li>Go to <b>Settings → System → About</b> and press OK on <b>Android TV OS build</b> seven times, until it says you are a developer.</li>
+      <li>Go back to <b>Settings → System → Developer options</b> and turn on <b>Wireless debugging</b>.</li>
+      <li>Leave that screen open. The first time, you'll need <b>Pair device with pairing code</b>, which shows a six-digit code.</li>
+    </ol>
+
+    <h2>2. Let Claude find the TV and look under the hood</h2>
+    <p>Open Claude Code on a computer on the same Wi-Fi and paste this:</p>
+    <div class="prompt"><span class="label">Prompt · diagnose my TV</span><div class="text">My Google TV is on the same Wi-Fi network and wireless debugging is on. Install Android Platform Tools (adb) if you need to.
+
+Please:
+1. Find the TV on the network and connect to it. If it needs pairing, tell me exactly where to find the pairing code on the TV.
+2. Run a read-only analysis of why it's slow: memory and swap, uptime, CPU, storage, low-memory app kills, and which apps use the most memory.
+3. Save a backup of the current state (enabled and disabled packages, and animation settings) in this folder.
+4. Explain what you found in plain language and recommend what will actually help, in order.
+Don't change anything on the TV until I've reviewed it with you.</div></div>
+    <p>Here's what Claude found on my Chromecast HD:</p>
+    <table class="data">
+      <thead><tr><th>Check</th><th>Result</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Memory</td><td>1.4 GB, 72% of swap in use</td><td><b>The main cause.</b> Apps get squeezed into compressed memory and are slow to come back.</td></tr>
+        <tr><td>Uptime</td><td>76 days</td><td>It had never been restarted, and the memory use had built up.</td></tr>
+        <tr><td>App closures</td><td>52 low-memory kills</td><td>Android was closing apps to free memory, so they had to reload.</td></tr>
+        <tr><td>CPU</td><td>About 89% idle</td><td>Not the problem.</td></tr>
+        <tr><td>Storage</td><td>51% free</td><td>Not the problem.</td></tr>
+      </tbody>
+    </table>
+    <p>The honest answer surprised me: switching off apps would free only a few megabytes, because most of them weren't running. <b>A restart and shorter animations help more.</b> Debloating is still worth it for something else: fewer ads, less tracking and no apps installing themselves.</p>
+
+    <h2>3. Debloat, with a way back</h2>
+    <p>You don't have to guess which apps are safe to switch off. The open-source project <a href="https://github.com/Gathin23/cleanyourtv">Clean Your TV</a> keeps tested lists for many TV models. Claude can read it, find the list for yours and check it against what's on your TV.</p>
+    <div class="prompt"><span class="label">Prompt · debloat safely</span><div class="text">Use the Clean Your TV project (github.com/Gathin23/cleanyourtv) to find the list for my TV model. Prefer a variant that keeps Chromecast casting working.
+
+Before changing anything:
+1. Show me the packages in a table, grouped (ads and telemetry, auto-installs, preloaded apps), with what each one does in plain language and what could break.
+2. Write a restore script that puts the TV back to the backup, with a dry-run mode, and test it on one harmless package first.
+
+Then, once I approve, disable them with "pm disable-user" (never uninstall) and check that casting, the Play Store and the Assistant still work.</div></div>
+    <p>On mine, that switched off 11 packages: Google's ad services and personalization, feedback and logging, automatic app installs, Play Games, Print Spooler and TalkBack (the screen reader, which nobody at home uses). I kept Play Movies on purpose. Claude tested the restore script first by switching one app off and back on.</p>
+    <p>One more free fix, from the TV itself: <b>Settings → Accounts &amp; Sign In → your account → Apps only mode</b>. It removes the recommendations and "Sponsored" rows from the Google TV home screen.</p>
+
+    <h2>4. Optional: a home screen you actually like</h2>
+    <p>The Google TV home screen can't be themed. For that you need another launcher. I tried <b>Projectivy Launcher</b>, which is free in the Play Store, and asked Claude to set it up for me with this brief:</p>
+    <div class="prompt"><span class="label">Prompt · restyle the home screen</span><div class="text">Install Projectivy Launcher from the Play Store on the TV and set it up. Stop and ask me before any permission, payment or account screen.
+
+I want an editorial, magazine look: [describe your style, e.g. "a classic car magazine with photos of 1960s Porsche 911s"].
+Use only free options. Keep the original app logos. Rename the main row to "[your title]". Take a screenshot when it's done.</div></div>
+    <figure class="screen wide"><img src="/assets/img/blog/googletv-home.webp" alt="Projectivy launcher on a Google TV: a row called Marmat TV with the 10, 7plus, 9Now, ABC iview, Disney+ and Downloader apps over a photo of a white Porsche 911 on a race track" width="1440" height="810" loading="lazy"><figcaption>My TV now: just the apps we use, over rotating Porsche 911 photos. No ads, no paid options.</figcaption></figure>
+    <p>Claude moved through the TV's menus with the remote's keys over ADB, reading what was on screen before each press. When it landed on the Premium page by mistake, it backed out without buying anything.</p>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Restart first.</b> If your TV has been on for weeks, a restart may be the biggest single fix.</li>
+      <li><b>Disable, don't uninstall.</b> Disabled apps can be turned back on with one command or the restore script.</li>
+      <li><b>Keep the TV's own launcher installed.</b> Switching it off can break Wi-Fi setup, casting and the remote's YouTube button.</li>
+      <li><b>Don't touch the remote while Claude navigates</b> the menus, or you'll both be pressing keys at once.</li>
+      <li><b>Turn wireless debugging off when you're done.</b> Anyone paired with it on your network can control the TV.</li>
+    </ul>
+
+    <div class="box center">
+      <h2>More guides</h2>
+      <p><a href="/blog">All guides →</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Nicolás Martelli · Perth, WA</span>
+    <span><a href="https://www.instagram.com/nicolas.martelli/">Instagram</a><a href="https://www.linkedin.com/in/nicolasmartelli/">LinkedIn</a><a href="https://github.com/Martita91">GitHub</a></span>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
