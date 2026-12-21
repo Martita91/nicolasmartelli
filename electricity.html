@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are you on the right power plan? Ask Claude · Nicolás Martelli</title>
+<meta name="description" content="Download your smart meter data and let Claude Code find when you use power, what your standby costs and which electricity plan is cheaper for you, in plain English.">
+<meta property="og:title" content="Are you on the right power plan? Ask Claude">
+<meta property="og:image" content="https://nicolasmartelli.pages.dev/assets/img/blog/electricity-profile.webp">
+<meta property="og:description" content="Download your smart meter data and let Claude Code find when you use power, what your standby costs and which electricity plan is cheaper for you, in plain English.">
+<meta property="og:url" content="https://nicolasmartelli.pages.dev/electricity">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicolás Martelli">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nicolasmartelli.pages.dev/electricity">
+<meta name="theme-color" content="#f4ede2">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261221b">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "Are you on the right power plan? Ask Claude", "description": "Download your smart meter data and let Claude Code find when you use power, what your standby costs and which electricity plan is cheaper for you, in plain English.", "image": "https://nicolasmartelli.pages.dev/assets/img/blog/electricity-profile.webp", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Nicolás Martelli", "url": "https://nicolasmartelli.pages.dev/about"}}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.calc{background:var(--paper);border:1px solid var(--sand);border-radius:var(--radius);padding:24px 28px;margin:28px 0}
+.calc h3{margin:0 0 14px;font-size:1.15rem}
+.calc-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.calc label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
+.calc select,.calc input{font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:1px solid var(--sand);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
+.calc input[type=number]{text-align:right}
+.calc select:focus-visible,.calc input:focus-visible{outline:3px solid var(--terra);outline-offset:1px}
+.calc .wide{grid-column:1/-1}
+.calc [hidden]{display:none}
+.calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--sand)}
+.calc-out b{display:block;font-family:Fraunces,Georgia,serif;font-size:2rem;font-weight:500;line-height:1.1;color:var(--ink)}
+.calc-out b.big{color:var(--terra)}
+.calc-out span{font-size:.88rem;color:var(--muted)}
+.calc small{display:block;margin-top:14px;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){.calc{padding:20px}.calc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calc-grid .app{grid-column:1/-1}.calc-out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.calc-out div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Nicolás Martelli<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="/">Home</a>
+      <a href="/work">Work</a>
+      <a href="/blog" >Blog</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guide · Claude Code</p>
+    <h1>Are you on the right power plan? Ask Claude</h1>
+    <p class="lead">My power bill tells me how much I used, not when. Your smart meter records every half hour, and you can download it. I gave the file to Claude Code and asked one question: am I on the cheapest plan? The answer was "yes, for now", and it showed me exactly what would change that.</p>
+    <p class="byline">By Nicolás Martelli · 6 min read</p>
+
+    <div class="box">
+      <h2>Steps at a glance</h2>
+      <ol>
+        <li><b>Download your interval data</b> from your power company's website.</li>
+        <li><b>Ask Claude for your usage pattern:</b> per day, per month and per hour.</li>
+        <li><b>Check your standby,</b> what the house uses when everyone is asleep.</li>
+        <li><b>Compare plans</b> with your real hours, not an "average home".</li>
+        <li><b>Test "what if"</b> you moved some usage to cheaper hours.</li>
+      </ol>
+    </div>
+
+    <h2>Why your bill isn't enough</h2>
+    <p>A flat-rate plan charges the same for every kWh. Time-of-use plans charge very different prices depending on the hour. In Western Australia, Synergy's Midday Saver charges about a quarter of the flat rate between 9am and 3pm, when the grid is full of solar, but much more between 3pm and 9pm. Whether that's cheaper depends entirely on <i>when</i> you use power, and only the half-hourly data shows that.</p>
+
+    <h2>Get your data</h2>
+    <p>Log in to your power company's website or app and look for usage or interval data. With Synergy it comes as one Excel file per period, with the date, the time and the kWh for every 30 minutes. Download every file you can, a full year if possible, so winter and summer are both in there. Other retailers, and the electricity distributor in your area, usually offer the same thing as a CSV.</p>
+
+    <h2>The prompt</h2>
+    <p>Put the files in one folder, open Claude Code there, and paste this:</p>
+    <div class="prompt"><span class="label">Prompt · read my power usage</span><div class="text">In this folder are my electricity interval files (kWh every 30 minutes). Analyse them and explain the results in plain language.
+
+1. Coverage: which dates are included, and any gaps.
+2. Usage: total kWh, average per day, and per month so I can see the seasons.
+3. Standby: my usage between 1am and 5am, in watts. Is it normal, or is something wasting power?
+4. Pattern: average usage for each hour of the day, and my peak hours.
+5. Plans: my current plan is [your plan and rates]. Compare it with [the other plan and its rates, with each time band] using my real hourly usage. Give me the cost per day and per year for each.
+6. What if: how much would I save if I moved 1.5 kWh a day into the cheapest hours?
+
+Search the web for the current rates if I haven't given them, and tell me where you got them. Draw a chart of my average day. Don't include my address or account number in anything you write.</div></div>
+    <p>If you don't know the rates of the other plan, Claude can look them up. Check the result against the official price list before you switch, because comparison sites and old pages often show last year's prices.</p>
+
+    <h2>What I found</h2>
+    <figure class="screen wide"><img src="/assets/img/blog/electricity-profile.webp" alt="Bar chart of average electricity use per hour: very low overnight, a morning bump around 7am, moderate use from 9am to 3pm and a sharp peak at 7 to 8pm" width="1200" height="675" loading="lazy"><figcaption>My average day. Most of the power goes in the expensive 3pm–9pm window.</figcaption></figure>
+    <table class="data">
+      <thead><tr><th>Check</th><th>Result</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Usage</td><td>About 7 kWh a day: 8–9 in winter, about 5 in summer</td><td>Low. Heating is the big seasonal jump.</td></tr>
+        <tr><td>Standby</td><td>About 70 W overnight</td><td>Very low. Nothing is wasting power in the background.</td></tr>
+        <tr><td>Peak</td><td>7pm–9pm, about 0.85 kWh an hour</td><td>Showers, cooking and heating all at once.</td></tr>
+        <tr><td>Hot water</td><td>About 2 kWh a day, close to 30% of the total</td><td><b>The biggest single user</b> in the house.</td></tr>
+        <tr><td>When</td><td>9am–3pm 23%, 3pm–9pm 40%, the rest 37%</td><td><b>The key number</b> for comparing plans.</td></tr>
+        <tr><td>Plans</td><td>Midday Saver about 4% dearer than my flat plan</td><td>Stay on the flat plan, for now.</td></tr>
+      </tbody>
+    </table>
+    <p>Claude also flagged a two-month gap in my files. It worked with the 275 days it had instead of guessing the missing ones, and said so up front.</p>
+
+    <h2>The surprise: the hot water</h2>
+    <p>The data had a few spikes of more than 3 kW, far more than my oven and cooktop can pull together. Claude asked what heats our water. I sent a photo of the unit: an instantaneous electric water heater rated at 15 kW. It only runs while a hot tap is open, but while it does, it uses as much power as ten cooktop zones.</p>
+    <p>Then I told it how we shower: two people, two showers a day each, about 8 minutes. Claude checked that against the meter instead of just multiplying by 15 kW. The spikes were fewer and smaller than full power would give, so each shower uses about 0.55 kWh. That's around 2 kWh a day, close to 30% of everything we use, and it lands right in the morning and evening peaks.</p>
+    <p>Cutting showers from 8 to 6 minutes saves about a quarter of that, around 7% of the whole bill. No other single change in the house comes close.</p>
+    <div class="prompt"><span class="label">Prompt · match my appliances to the data</span><div class="text">Here are photos of my main appliances and their labels. Identify each one, estimate its power and how much it uses per day from how I use it [describe: showers, cooking, dishwasher time, heating]. Then check the total against my meter data and tell me which estimates don't fit.</div></div>
+
+    <h2>The "what if" that matters</h2>
+    <p>The Midday Saver only wins if you move usage into the middle of the day. But it matters a lot <i>where</i> you move it from, and this is where a quick calculation beats a gut feeling:</p>
+    <ul>
+      <li><b>Move 1.5 kWh a day from the evening (3pm–9pm) to the middle of the day:</b> about 16% cheaper than my flat plan.</li>
+      <li><b>Move the dishwasher from 9pm to the morning:</b> less than 1% cheaper. At 9pm it already runs in the night band, which is fairly cheap on the Midday Saver, so there's little to gain.</li>
+    </ul>
+    <p>In my case, what sits in the evening window is dinner, evening showers, the TV and winter heating. None of that moves easily, so the flat plan stays. If your washing machine or dryer runs after dinner, your answer may be different.</p>
+    <div class="prompt"><span class="label">Prompt · plan my switch</span><div class="text">Which of my appliances could I move to 9am–3pm, and how much would each save on [the other plan]? Assume [dishwasher / washing machine / dryer] and estimate their kWh per cycle. Tell me how many days a week I'd need to do it for the switch to pay off.</div></div>
+
+    <h2>Quick calculator: what does it cost?</h2>
+    <p>Pick an appliance, say how long it runs and see what it costs. The power figures are typical averages; if you know yours from the label, type it in.</p>
+    <div class="calc" id="calc">
+      <h3>Cost of one use</h3>
+      <div class="calc-grid">
+        <label class="app">Appliance<select id="c-app"></select></label>
+        <label>Hours<input id="c-h" type="number" inputmode="numeric" min="0" max="24" step="1" value="0"></label>
+        <label>Minutes<input id="c-m" type="number" inputmode="numeric" min="0" max="59" step="5" value="15"></label>
+        <label>Power (kW)<input id="c-kw" type="number" inputmode="decimal" min="0" step="0.05"></label>
+        <label class="wide">Price per kWh<select id="c-plan">
+          <option value="33.26">Synergy Home Plan A1, any time: 33.26 c</option>
+          <option value="8.85">Midday Saver, 9am–3pm: 8.85 c</option>
+          <option value="55.33">Midday Saver, 3pm–9pm: 55.33 c</option>
+          <option value="24.34">Midday Saver, 9pm–9am: 24.34 c</option>
+          <option value="custom">My own price</option></select></label>
+        <label id="c-own" hidden>My price (cents per kWh)<input id="c-price" type="number" inputmode="decimal" min="0" step="0.01" value="30"></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div><b class="big" id="c-cost">–</b><span id="c-what">this time</span></div>
+        <div><b id="c-kwh">–</b><span>kWh used</span></div>
+        <div><b id="c-year">–</b><span>a year, if you do it every day</span></div>
+      </div>
+      <small>Synergy prices for 2026-27, GST included, without the daily supply charge. Real use varies: a heater or oven cycles on and off, and a shower depends on flow and temperature.</small>
+    </div>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>The daily supply charge matters too.</b> Time-of-use plans often have a higher one, so a cheaper kWh doesn't always mean a cheaper bill.</li>
+      <li><b>Heating is usually the evening peak.</b> A reverse-cycle split system uses roughly a third of the power of a plug-in electric heater for the same warmth.</li>
+      <li><b>Solar panels change the maths completely.</b> If you're thinking about them, ask Claude to size a system for your hourly pattern.</li>
+      <li><b>Check for concessions.</b> Ask your retailer whether you qualify for any rebate or concession on your bill.</li>
+      <li><b>Don't share the raw files.</b> They show when you're home and when you're asleep or away.</li>
+    </ul>
+
+    <div class="box center">
+      <h2>More guides</h2>
+      <p><a href="/blog">All guides →</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Nicolás Martelli · Perth, WA</span>
+    <span><a href="https://www.instagram.com/nicolas.martelli/">Instagram</a><a href="https://www.linkedin.com/in/nicolasmartelli/">LinkedIn</a><a href="https://github.com/Martita91">GitHub</a></span>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+<script>
+{
+const A=[['Hot shower, instant electric water heater',8,15],['Split air conditioner, cooling one room',0.9,180],['Split air conditioner, heating one room',1,180],['Ducted air conditioning, whole house',3.5,180],['Portable electric heater',2,120],['Ceiling fan',0.05,240],['Electric oven',2,60],['Cooktop, one large zone',1.5,20],['Microwave',1.2,5],['Air fryer',1.5,20],['Electric kettle',2.2,3],['Espresso machine',1.2,10],['Dishwasher, one cycle',0.6,120],['Washing machine, warm wash',0.8,60],['Clothes dryer',2.5,60],['TV and soundbar',0.15,180],['Gaming console',0.15,120],['Desktop computer',0.15,240],['Laptop',0.05,240],['LED light bulb',0.01,300],['Hair dryer',1.8,10],['Pool pump',1,360],['Electric car, wall socket',2.4,240]];
+const $=i=>document.getElementById(i),n=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
+$('c-app').innerHTML=A.map((a,i)=>`<option value="${i}">${a[0]} (about ${a[1]} kW)</option>`).join('');
+const money=v=>v<1?Math.round(v*100)+' c':'$'+v.toFixed(2);
+function pick(){const a=A[$('c-app').value];$('c-kw').value=a[1];$('c-h').value=Math.floor(a[2]/60);$('c-m').value=a[2]%60;calc()}
+function calc(){const own=$('c-plan').value==='custom';$('c-own').hidden=!own;
+ const c=own?n($('c-price').value):n($('c-plan').value),hrs=n($('c-h').value)+n($('c-m').value)/60,kwh=n($('c-kw').value)*hrs,cost=kwh*c/100;
+ $('c-cost').textContent=money(cost);$('c-kwh').textContent=kwh<10?kwh.toFixed(2):kwh.toFixed(1);$('c-year').textContent='$'+Math.round(cost*365).toLocaleString('en-AU');
+ const h=Math.floor(hrs),m=Math.round((hrs-h)*60);$('c-what').textContent='for '+(h?h+' h ':'')+(m||!h?m+' min':'').trim()}
+$('c-app').addEventListener('change',pick);
+for(const i of['c-h','c-m','c-kw','c-price'])$(i).addEventListener('input',calc);
+$('c-plan').addEventListener('change',calc);
+pick();
+}
+</script>
+</body>
+</html>

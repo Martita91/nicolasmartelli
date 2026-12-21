@@ -24,6 +24,7 @@ Open to applied AI roles and projects in finance in Perth. Contact: https://www.
 - [How to start with Claude Code and build your MVP](https://nicolasmartelli.pages.dev/mvp): From idea to a live link in an afternoon using Claude Code, GitHub, Supabase and Vercel, with copy-paste prompts and a pre-launch checklist.
 - [How to read your car with Claude and a $30 OBD2 scanner](https://nicolasmartelli.pages.dev/obd2): Connect an ELM327 OBD2 scanner to a laptop and use Claude Code to read fault codes, engine temperature, voltage and fuel trims, plus a live dashboard, with copy-paste prompts.
 - [How to speed up and clean up your Google TV with Claude](https://nicolasmartelli.pages.dev/google-tv): Use Claude Code and ADB over Wi-Fi to diagnose a slow Google TV, debloat it safely with Clean Your TV lists and a restore script, and restyle the home screen for free.
+- [Are you on the right power plan? Ask Claude](https://nicolasmartelli.pages.dev/electricity): Use Claude Code to analyse half-hourly smart meter data: usage by hour and season, standby power, and a flat versus time-of-use plan comparison.
 - [Is your internet as fast as you pay for? Ask Claude](https://nicolasmartelli.pages.dev/wifi): Use Claude Code to check Wi-Fi signal, channel, ping, speed and DNS against your plan, and speed up browsing by switching DNS.
 
 ## Projects
