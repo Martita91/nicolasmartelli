@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evaluamos tu estilo</title>
+<meta name="claude:search" content="Quiz en español sobre estilo de vestir. Se elige una opción en cada una de nueve preguntas y la página cuenta las letras y muestra el estilo que predomina. Test de imagen y moda en blanco y negro.">
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--ink:#181716;--mut:#6b665f;--line:#ddd8cf}
+@media(prefers-color-scheme:dark){:root{--bg:#141312;--card:#1f1d1b;--ink:#f3f0ea;--mut:#a8a299;--line:#37332e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:24px 16px 48px}
+h1{font:400 34px/1.1 Georgia,serif;margin:0 0 8px}p{color:var(--mut)}
+fieldset{border:0;padding:0;margin:28px 0 0}
+legend{width:100%;background:var(--ink);color:var(--bg);padding:8px 12px;font:italic 17px Georgia,serif}
+label{display:flex;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:11px 12px;cursor:pointer}
+input{accent-color:var(--ink);margin:4px 0 0;flex:none}label:has(:checked){font-weight:600}
+button{width:100%;margin-top:24px;padding:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);margin-top:10px}
+#res{margin-top:24px;scroll-margin-top:16px}#res h2{font:400 32px Georgia,serif;margin:4px 0 16px}
+.row{display:grid;grid-template-columns:110px 1fr 20px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bar{height:8px;background:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>¡Evaluamos tu estilo!</h1>
+<p>Seleccioná una sola opción por pregunta, la que más te identifique.</p>
+<form id="f"></form>
+<button id="ver">Ver mi estilo</button>
+<p id="falta" role="alert"></p>
+<div id="res" aria-live="polite"></div>
+<button class="alt" id="reset">Empezar de nuevo</button>
+<p><small>Cuestionario original: Mariu Martorell, asesoría de imagen.</small></p>
+</main>
+<script>
+const Q=[
+["Te gusta que los demás te vean como:","Elegante, distante, refinada|Amigable, cercana y alegre|Divertida, ocurrente y original|Seductora, atractiva|Noble, confiable, seria|Suave, femenina, encantadora|Femenina, segura de vos misma, prolija|Única, distinta, con personalidad fuerte|Que no se den cuenta de mi estado de ánimo|Que puedo pasar desapercibida"],
+["¿Cómo describirías tu guardarropa?","Elegante, sofisticado, distinguido|Simple, casual, confortable|De vanguardia, creativo, todo vale|Sensual, atrevido|Que se mantiene en el tiempo, clásico|Femenino, algo rococó, como de otro tiempo|Femenino, combinado|Estridente, original, que no pasa desapercibido|Extremista: femenino y agresivo|Monocromático, sencillo, discreto"],
+["¿Cómo describirías tu maquillaje?","Actual, que complementa mi look|Mínimo y solo cuando es necesario|Cambiante, original, loco|Sensual, atrevido, siempre producida|Sigo una misma rutina, sé qué me queda bien y lo mantengo|Delicado, suave pero producido|Femenino, prolijo, sin estridencias|Contrastado, llamativo|A veces nada, a veces todo|No uso"],
+["¿Cuál de los siguientes conjuntos preferís?","Camisa de organza y palazzo de seda|Jean semi oxford, camisa y botas de caña alta|Tapado vintage, baggie escocés y camisa con jabot|Jean ajustado, stilettos y adherencias a la parte superior|Traje de pantalón Príncipe de Gales|Camisa de broderie de tela estampada tipo liberty y pollera línea A con zapatos con moño|Camisa entallada y pollera larga Chanel que marque la silueta con zapatos de taco|Pollera pantalón negra con camisola roja de mangas murciélago y zapatos en punta de charol negro|Musculosa de encaje negro, minifalda de volados, medias opacas y borceguíes|Jean recto, remera de algodón suelta, chatitas"],
+["¿Qué texturas estampadas elegirías?","Organza, sedas, shantung|Algodones, corderoy, jean, tejidos|Cualquier textura|Lycra, encaje, jerseys|Príncipe de Gales, telas de sastrería, sedas, tejidos|Flores, broderies, transparencias y lazos|Telas de sastrería, pieles, terciopelo, satén|Cueros, estampados geométricos, chifón|Estampados, encaje, algodón|Poliéster, lanas, texturas lisas"],
+["¿Cómo combinás el color en tu vestimenta?","Uno predominante, los demás acompañan|Combinaciones de colores simples|Según mi estado de ánimo|Uso uno para destacar alguna parte de mi cuerpo|Combinaciones que no pasan de moda|Combinaciones suaves, degradés|Combinaciones prolijas y bien coordinadas|Contrastado, cacofónico, llamativo|Combinación de pasteles o negro|Monocromático"],
+["¿Cómo son tus zapatos?","Sofisticados y elegantes|Cómodos|No coordinan con mi ropa, divertidos|Tacos altos, en punta|Que combinen con mi cartera, sobrios|Con detalles y moños|Que combinen con mi guardarropa|Estridentes|Taco alto, chatitas|Sencillos y básicos"],
+["¿Cómo son tus accesorios?","De excelente calidad|Pocos y simples|Raros, los colecciono|Oro, plata, que brillen|Perlas, oro|Perlas, perlitas, piedritas, moños, lazos, cintas|Discretos|Sobrecargados|Cadenas, lazos|No uso"],
+["¿Cómo es tu peinado?","A la moda, actual, un buen corte|De bajo mantenimiento|Según mi estado de ánimo|Largo|Prolijo, simple, recto|Ondas sueltas|Actual, sobrio|Cambios drásticos|Lacio y recto|Atado"]];
+const E="Chic|Natural|Ecléctica|Sexy|Clásica|Romántica|Lady|Dramática|Enigmática|Minimalista".split("|");
+const f=document.getElementById("f"),res=document.getElementById("res"),falta=document.getElementById("falta");
+f.innerHTML=Q.map(([q,o],i)=>`<fieldset><legend>${i+1}. ${q}</legend>${o.split("|").map((t,j)=>`<label><input type="radio" name="q${i}" value="${j}"><span>${"ABCDEFGHIJ"[j]}. ${t}</span></label>`).join("")}</fieldset>`).join("");
+const answers=()=>Q.map((_,i)=>f.querySelector(`[name=q${i}]:checked`)?.value??null);
+let shown=false;
+function show(scroll){
+ const a=answers(),m=a.indexOf(null);
+ if(m>-1){falta.textContent=`Te falta responder la pregunta ${m+1}.`;if(scroll)f.children[m].scrollIntoView({behavior:"smooth"});res.innerHTML="";shown=false;return}
+ const n=E.map((_,j)=>a.filter(v=>+v===j).length),max=Math.max(...n),win=E.filter((_,j)=>n[j]===max);
+ falta.textContent="";shown=true;
+ res.innerHTML=`<p>${win.length>1?"Empate entre":"Tu estilo es"}</p><h2>${win.join(" · ")}</h2>`+n.map((c,j)=>`<div class="row"><span>${"ABCDEFGHIJ"[j]}. ${E[j]}</span><div class="bar" style="width:${c/9*100}%"></div><span>${c}</span></div>`).join("");
+ if(scroll)res.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("ver").onclick=()=>show(true);
+f.onchange=()=>{falta.textContent="";if(shown)show(false)};
+document.getElementById("reset").onclick=()=>{f.reset();res.innerHTML="";falta.textContent="";shown=false;scrollTo(0,0)};
+function start(d){(d.a||[]).forEach((v,i)=>{if(v!==null)f.querySelector(`[name=q${i}][value="${v}"]`).checked=true});if(d.shown)show(false)}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({a:answers(),shown}));
+h?.ready?h.ready(start):start(h?.data??{});
+</script>
+</body>
+</html>
