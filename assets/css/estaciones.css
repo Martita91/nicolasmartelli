@@ -1,0 +1,33 @@
+:root{color-scheme:light;--bg:#f2efe3;--ink:#1a1a18;--soft:#4c4546;--ac:#2f4a3a;--line:#cfc4c5;--card:#fffdf9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+header.m{background:#fcf9f2;box-shadow:0 1px 12px #4a3a1e20;display:flex;justify-content:center;padding:8px 16px}
+.marca{display:flex;white-space:nowrap;justify-content:center;gap:clamp(6px,2vw,12px);align-items:center;min-height:44px;font:500 clamp(13px,3.9vw,17px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:clamp(.03em,.25vw,.12em);text-transform:uppercase;text-decoration:none;color:var(--ink)}.marca span{color:var(--soft)}
+main{max-width:1080px;margin:auto;padding:32px 20px 64px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:var(--ac);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,52px)}h2{font-size:30px;margin-bottom:6px}
+p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+a{color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.todas{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 18px;margin-top:28px}
+.todas a{text-decoration:none;text-align:center;font:400 22px/1.1 "Cormorant Garamond",Georgia,serif}
+.todas svg{display:block;width:100%;margin-bottom:10px;filter:drop-shadow(0 6px 12px #4a3a1e29)}
+.arriba{display:grid;gap:28px;align-items:center}
+.rueda{position:relative;max-width:420px;width:100%;margin:auto}.rueda svg{display:block;width:100%;filter:drop-shadow(0 6px 12px #4a3a1e29);touch-action:manipulation}
+.rueda path[tabindex]{cursor:pointer}.rueda path:focus{outline:none}.rueda path:focus-visible{stroke:var(--ink);stroke-width:3}
+.centro{position:absolute;inset:32%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font:500 24px/1 "Cormorant Garamond",Georgia,serif}
+.centro small{font:14px/1 "EB Garamond",Georgia,serif;color:var(--soft);margin-top:8px;padding-top:8px;border-top:1px solid var(--soft)}
+.gen{font:italic 400 25px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ac)}
+section{margin-top:44px}ul{list-style:none;padding:0;margin:18px 0 0}
+.pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 4px;max-width:560px}
+.pts li{text-align:center;font-size:clamp(13px,3.75vw,15px);line-height:1.15;color:var(--soft)}
+i{display:block;width:48px;aspect-ratio:1;border-radius:50%;margin:0 auto 8px;box-shadow:0 2px 6px #4a3a1e33}
+.co{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.co li{background:var(--card);border-radius:3px;box-shadow:0 1px 2px #4a3a1e1a,0 8px 18px -8px #4a3a1e3d;padding:16px 10px 14px;text-align:center;font-size:16px;line-height:1.2}
+.co div{display:flex;justify-content:center;margin-bottom:4px}.co i{width:60px;margin-inline:-6px;box-shadow:0 0 0 2px var(--card),0 0 0 2.5px #0001}
+.co div:has(i:nth-child(3)) i{width:48px;margin-block:6px 14px}dl{margin:18px 0 0}dl div{border-top:1px solid var(--line);padding:14px 0 16px;display:grid;gap:12px}dt{font-weight:500;color:var(--ac)}dd{margin:0}dd .pts{margin:0}
+.quien div{grid-template-columns:90px 1fr;padding:12px 0}
+nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ac);margin-top:48px;padding-top:8px}nav a,.volver{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+@media(min-width:760px){.arriba{grid-template-columns:1fr 1fr}dl div{grid-template-columns:140px 1fr}.arriba .txt{order:-1}}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:18px;background:var(--ac);color:#fcf9f2;text-decoration:none;border:0;border-radius:3px;font:500 17px "EB Garamond",Georgia,serif;cursor:pointer}
+.quiz{background:var(--card);border-radius:3px;box-shadow:0 1px 2px #4a3a1e1a,0 8px 18px -8px #4a3a1e3d;padding:26px 24px 28px}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size:15px;color:var(--soft)}footer a{display:inline-flex;align-items:center;min-height:44px}

@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Evaluamos tu estilo</title>
+<title>Evaluamos tu estilo · Mariu Martorell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/estaciones.css?v=20261228">
 <meta name="claude:search" content="Quiz en español sobre estilo de vestir. Se elige una opción en cada una de nueve preguntas y la página cuenta las letras y muestra el estilo que predomina. Test de imagen y moda en blanco y negro.">
 <style>
-:root{--bg:#f7f5f1;--card:#fff;--ink:#181716;--mut:#6b665f;--line:#ddd8cf}
-@media(prefers-color-scheme:dark){:root{--bg:#141312;--card:#1f1d1b;--ink:#f3f0ea;--mut:#a8a299;--line:#37332e}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:24px 16px 48px}
-h1{font:400 34px/1.1 Georgia,serif;margin:0 0 8px}p{color:var(--mut)}
+:root{--mut:var(--soft)}
+main{max-width:600px}
 fieldset{border:0;padding:0;margin:28px 0 0}
-legend{width:100%;background:var(--ink);color:var(--bg);padding:8px 12px;font:italic 17px Georgia,serif}
+legend{width:100%;padding:0 0 10px;font:400 25px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ac)}
 label{display:flex;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:11px 12px;cursor:pointer}
-input{accent-color:var(--ink);margin:4px 0 0;flex:none}label:has(:checked){font-weight:600}
-button{width:100%;margin-top:24px;padding:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}
-button.alt{background:transparent;color:var(--ink);margin-top:10px}
-#res{margin-top:24px;scroll-margin-top:16px}#res h2{font:400 32px Georgia,serif;margin:4px 0 16px}
+input{accent-color:var(--ac);margin:4px 0 0;flex:none}label:has(:checked){font-weight:600}
+button{width:100%;margin-top:24px;padding:14px;border:1px solid var(--ac);border-radius:3px;background:var(--ac);color:#fcf9f2;font:500 17px "EB Garamond",Georgia,serif;cursor:pointer}
+button.alt{background:transparent;color:var(--ac);margin-top:10px}
+#res{margin-top:24px;scroll-margin-top:16px}#res h2{font-size:38px;margin:4px 0 16px}
 .row{display:grid;grid-template-columns:110px 1fr 20px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
-.bar{height:8px;background:var(--ink)}
+.bar{height:8px;background:var(--ac)}
 </style>
 </head>
 <body>
+<header class="m"><a class="marca" href="/mariu-martorell/extra">Grupo Imagen <span>/</span> Mariu Martorell</a></header>
 <main>
 <h1>¡Evaluamos tu estilo!</h1>
 <p>Seleccioná una sola opción por pregunta, la que más te identifique.</p>
@@ -33,6 +35,7 @@ button.alt{background:transparent;color:var(--ink);margin-top:10px}
 <div id="res" aria-live="polite"></div>
 <button class="alt" id="reset">Empezar de nuevo</button>
 <p><small>Cuestionario original: Mariu Martorell, asesoría de imagen.</small></p>
+<section><h2>Y tus colores, ¿cuáles son?</h2><p>Mirá las doce estaciones, con sus paletas y combinaciones.</p><a class="boton" href="/mariu-martorell/extra">Ver más</a></section>
 </main>
 <script>
 const Q=[
